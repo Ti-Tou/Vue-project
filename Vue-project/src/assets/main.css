@@ -3,13 +3,13 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f4f1ec;
-  color: #2b2b2b;
+  background: #0f1117;
+  color: #e8e8f0;
   font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 }
 
 #app {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
   font-weight: normal;

@@ -1,6 +1,6 @@
-# Vue Project
+# Pixel Shop
 
-A small product page built with Vue 3 and Vite: color variants, stock status and a cart counter.
+A small video game shop built with Vue 3 and Vite: game catalog, platforms with stock, and a cart.
 
 ## Getting started
 
