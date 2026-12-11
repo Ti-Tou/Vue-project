@@ -1,6 +1,6 @@
 <script setup>
 import {computed} from 'vue'
-import {formatPrice} from '@/data/games.js'
+import {formatPrice} from '@/utils/format.js'
 
 const props = defineProps({
   items: { type: Array, required: true }

@@ -1,6 +1,6 @@
 <script setup>
 import {ref, computed} from 'vue'
-import {formatPrice} from '@/data/games.js'
+import {formatPrice} from '@/utils/format.js'
 
 const props = defineProps({
   game: { type: Object, required: true }
@@ -15,10 +15,6 @@ const platform = computed(() => props.game.platforms[selectedPlatform.value])
 const quantity = computed(() => platform.value.quantity)
 
 const instock = computed(() => quantity.value > 0)
-
-const coverStyle = computed(() => ({
-  background: `linear-gradient(135deg, ${props.game.cover[0]}, ${props.game.cover[1]})`
-}))
 
 const UpdatePlatform = (index) => {
   selectedPlatform.value = index
@@ -35,7 +31,7 @@ const addToCart = () => emit('add-to-cart', {
 
 <template>
   <article class="game-card">
-    <div class="game-cover" :style="coverStyle">
+    <div class="game-cover">
       <img :src="game.image" :alt="game.title" class="game-cover-image" />
       <span class="game-genre">{{game.genre}}</span>
     </div>

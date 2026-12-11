@@ -1,6 +1,6 @@
 <script setup>
 import {ref, computed} from 'vue'
-import {formatPrice} from '@/data/games.js'
+import {formatPrice} from '@/utils/format.js'
 
 const props = defineProps({
   product: { type: Object, required: true }
@@ -19,11 +19,6 @@ const instock = computed(() => quantity.value > 0)
 // L'image de l'édition choisie, sinon celle de la console
 const image = computed(() => edition.value.image || props.product.image)
 
-// Le dégradé ne s'affiche que s'il n'y a pas de photo
-const coverStyle = computed(() => image.value ? {} : {
-  background: `linear-gradient(135deg, ${props.product.cover[0]}, ${props.product.cover[1]})`
-})
-
 const UpdateEdition = (index) => {
   selectedEdition.value = index
 }
@@ -39,9 +34,8 @@ const addToCart = () => emit('add-to-cart', {
 
 <template>
   <article class="game-card">
-    <div class="game-cover" :class="{ 'console-photo': image }" :style="coverStyle">
-      <img v-if="image" :src="image" :alt="`${product.name} ${edition.name}`" class="game-cover-image" />
-      <h2 v-else class="console-cover-title">{{product.name}}</h2>
+    <div class="game-cover console-photo">
+      <img :src="image" :alt="`${product.name} ${edition.name}`" class="game-cover-image" />
       <span class="game-genre">{{product.brand}}</span>
     </div>
 

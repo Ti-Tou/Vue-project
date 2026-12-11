@@ -3,7 +3,8 @@ import {ref, computed} from 'vue'
 import ProductDisplay from '@/components/ProductDisplay.vue'
 import ConsoleDisplay from '@/components/ConsoleDisplay.vue'
 import CartPanel from '@/components/CartPanel.vue'
-import {games, formatPrice} from '@/data/games.js'
+import {games} from '@/data/games.js'
+import {formatPrice} from '@/utils/format.js'
 import {consoles} from '@/data/consoles.js'
 import './assets/App.css'
 
@@ -52,7 +53,7 @@ const clearCart = () => cart.value = []
 
 <template>
   <header class="nav-bar">
-    <span class="logo">Pixel<span class="logo-accent">Shop</span></span>
+    <span class="logo">Pixel<span class="logo-accent">/</span>Shop</span>
     <button class="cart" @click="cartOpen = true">
       Cart ({{cartCount}})
       <span v-if="cartCount" class="cart-total">{{formatPrice(cartTotal)}}</span>
@@ -69,14 +70,9 @@ const clearCart = () => cart.value = []
     @clear="clearCart"
   />
 
-  <section class="hero">
-    <h1>Find your next game</h1>
-    <p>GTA VI is here. Plus the best games on PlayStation, Xbox, Nintendo and PC.</p>
-  </section>
-
   <main>
     <section class="shop-section">
-      <h2 class="section-title">Games</h2>
+      <h2 class="section-title"><span class="section-index">01</span>Games<span class="section-count">{{games.length}} titles</span></h2>
       <div class="game-grid">
         <ProductDisplay
           v-for="game in games"
@@ -88,7 +84,7 @@ const clearCart = () => cart.value = []
     </section>
 
     <section class="shop-section">
-      <h2 class="section-title">Consoles</h2>
+      <h2 class="section-title"><span class="section-index">02</span>Consoles<span class="section-count">{{consoles.length}} systems</span></h2>
       <div class="game-grid">
         <ConsoleDisplay
           v-for="item in consoles"
